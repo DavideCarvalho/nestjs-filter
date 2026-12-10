@@ -727,8 +727,8 @@ importers:
         version: 28.0.0
     devDependencies:
       '@dudousxd/nestjs-codegen':
-        specifier: 0.31.0
-        version: 0.31.0(@nestjs/common@12.0.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(typescript@5.9.3)
+        specifier: 0.32.0
+        version: 0.32.0(@nestjs/common@12.0.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(typescript@5.9.3)
       '@dudousxd/nestjs-filter':
         specifier: workspace:*
         version: link:../core
@@ -1251,8 +1251,8 @@ packages:
     resolution: {integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==}
     engines: {node: '>=18'}
 
-  '@dudousxd/nestjs-codegen@0.31.0':
-    resolution: {integrity: sha512-Ei6WkrfJHLUdHEj2e6xdn/oeRxmVpBmLXGFirpuy1FAJ3sxqBBsYu79tceU60+ItQy0FDCgmBtx002KO2sR0tA==}
+  '@dudousxd/nestjs-codegen@0.32.0':
+    resolution: {integrity: sha512-7D7Y+RCDOTHmM5ptW9rDcbIcVkfNivTD6q3oIBYDbrjmrdUfiFaiz7ogJ8tvP+tFjjwMInIz/E/FBoIV5sVVdw==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -6917,7 +6917,7 @@ snapshots:
 
   '@csstools/css-tokenizer@3.0.4': {}
 
-  '@dudousxd/nestjs-codegen@0.31.0(@nestjs/common@12.0.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(typescript@5.9.3)':
+  '@dudousxd/nestjs-codegen@0.32.0(@nestjs/common@12.0.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(typescript@5.9.3)':
     dependencies:
       cac: 6.7.14
       chokidar: 3.6.0
