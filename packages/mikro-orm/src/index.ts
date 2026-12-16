@@ -1,4 +1,4 @@
-export const VERSION = '2.1.0';
+export const VERSION = '2.2.1';
 export { MikroOrmAdapter } from './mikro-orm.adapter.js';
 export { MikroOrmFilter } from './mikro-orm-filter.js';
 export { MikroOrmFilterModule, mikroOrmAdapter } from './module.js';

@@ -1,4 +1,4 @@
-export const VERSION = '0.4.0';
+export const VERSION = '1.0.0';
 export type { DrizzleAdapterOptions } from './drizzle.adapter.js';
 export { DrizzleAdapter, detectDialect } from './drizzle.adapter.js';
 export { DrizzleFilter } from './drizzle-filter.js';

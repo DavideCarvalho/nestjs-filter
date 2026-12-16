@@ -1,4 +1,4 @@
-export const VERSION = '0.2.0';
+export const VERSION = '1.0.0';
 export type { ClickHouseAdapterOptions } from './clickhouse.adapter.js';
 export { ClickHouseAdapter } from './clickhouse.adapter.js';
 export { ClickHouseFilter } from './clickhouse-filter.js';

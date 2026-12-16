@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-filter-memory
 
+## 1.0.0
+
+### Major Changes
+
+- [#280](https://github.com/DavideCarvalho/nestjs-filter/pull/280) [`9d0d4d6`](https://github.com/DavideCarvalho/nestjs-filter/commit/9d0d4d688dd99e5e79a5e13c00ddac642b2cb13e) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Refresh dependencies to their latest versions and promote every package still at 0.x to 1.0.0.
+
 ## 0.2.0
 
 ### Minor Changes
