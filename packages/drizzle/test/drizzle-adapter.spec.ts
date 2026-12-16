@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 import { eq, gte } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DrizzleQuery } from '../src/drizzle-query.js';
 import { DrizzleAdapter } from '../src/drizzle.adapter.js';
-import { type TestDb, createTestDb, posts, schema, users } from './fixtures/sqlite-schema.js';
+import { DrizzleQuery } from '../src/drizzle-query.js';
+import { createTestDb, posts, schema, type TestDb, users } from './fixtures/sqlite-schema.js';
 
 describe('DrizzleAdapter', () => {
   let db: TestDb;

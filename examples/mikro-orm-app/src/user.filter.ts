@@ -1,4 +1,4 @@
-import { FilterFor, Filterable, escapeLike } from '@dudousxd/nestjs-filter';
+import { escapeLike, Filterable, FilterFor } from '@dudousxd/nestjs-filter';
 import { MikroOrmFilter } from '@dudousxd/nestjs-filter-mikro-orm';
 import { Injectable } from '@nestjs/common';
 import { Type } from 'class-transformer';

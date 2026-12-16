@@ -2,7 +2,6 @@ import 'reflect-metadata';
 import { Inject, Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { describe, expect, it } from 'vitest';
-import type { FilterAdapter } from '../src/adapter/adapter.js';
 import { BaseFilter } from '../src/base-filter.js';
 import { FilterFor } from '../src/decorator/filter-for.decorator.js';
 import { Filterable } from '../src/decorator/filterable.decorator.js';
@@ -181,7 +180,7 @@ describe('FilterRunner — error paths', () => {
       @Injectable()
       @Filterable({ entity: FakeEntity, autoFields: false })
       class BrokenDIFilter extends BaseFilter<MockQB> {
-        constructor(@Inject(MISSING_TOKEN) private readonly _missing: any) {
+        constructor(@Inject(MISSING_TOKEN) readonly _missing: any) {
           super();
         }
 

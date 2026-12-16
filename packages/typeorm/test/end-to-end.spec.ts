@@ -1,10 +1,10 @@
 import 'reflect-metadata';
 import {
+  escapeLike,
+  Filterable,
   FilterFor,
   FilterModule,
   FilterRunner,
-  Filterable,
-  escapeLike,
 } from '@dudousxd/nestjs-filter';
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -202,7 +202,7 @@ describe('TypeORM end-to-end filter', () => {
       tags: [tagJs],
     });
 
-    const charlie = await userRepo.save({
+    const _charlie = await userRepo.save({
       name: 'Charlie',
       email: 'charlie@test.com',
       age: 35,

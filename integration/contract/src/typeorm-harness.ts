@@ -1,7 +1,6 @@
 import 'reflect-metadata';
-import { FilterModule, FilterRunner, Filterable } from '@dudousxd/nestjs-filter';
-import { TypeOrmFilterModule } from '@dudousxd/nestjs-filter-typeorm';
-import { TypeOrmFilter } from '@dudousxd/nestjs-filter-typeorm';
+import { Filterable, FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
+import { TypeOrmFilter, TypeOrmFilterModule } from '@dudousxd/nestjs-filter-typeorm';
 import { Injectable, type Type } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { TypeOrmModule } from '@nestjs/typeorm';

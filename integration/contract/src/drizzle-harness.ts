@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { FilterModule, FilterRunner, Filterable } from '@dudousxd/nestjs-filter';
+import { Filterable, FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import {
   DrizzleAdapter,
   type DrizzleDatabase,
@@ -9,13 +9,13 @@ import {
 } from '@dudousxd/nestjs-filter-drizzle';
 import { Injectable, type Type } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
-import { type Table, relations, sql } from 'drizzle-orm';
+import { relations, sql, type Table } from 'drizzle-orm';
 import {
   int,
   boolean as myBoolean,
   primaryKey as myPrimaryKey,
-  text as myText,
   mysqlTable,
+  text as myText,
   varchar,
 } from 'drizzle-orm/mysql-core';
 import {

@@ -47,14 +47,7 @@ export interface ClickHouseTableDefinition {
 
 /** The type family a ClickHouse type belongs to, for coercion and operator shapes. */
 export type ClickHouseTypeKind =
-  | 'string'
-  | 'int'
-  | 'float'
-  | 'bool'
-  | 'date'
-  | 'datetime'
-  | 'array'
-  | 'other';
+  'string' | 'int' | 'float' | 'bool' | 'date' | 'datetime' | 'array' | 'other';
 
 export interface ResolvedClickHouseField {
   name: string;

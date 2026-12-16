@@ -1,8 +1,8 @@
 import 'reflect-metadata';
 import { describe, expect, it } from 'vitest';
 import {
-  Relations,
   getRelationsMap,
+  Relations,
   resolveRelation,
 } from '../../src/decorator/relations.decorator.js';
 

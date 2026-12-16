@@ -1,11 +1,11 @@
 import 'reflect-metadata';
-import { FilterModule, FilterRunner, Filterable } from '@dudousxd/nestjs-filter';
+import { Filterable, FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import {
+  defineCollection,
   MemoryAdapter,
   type MemoryCollection,
   MemoryFilter,
   type MemoryQuery,
-  defineCollection,
   memoryAdapter,
 } from '@dudousxd/nestjs-filter-memory';
 import { Injectable, type Type } from '@nestjs/common';

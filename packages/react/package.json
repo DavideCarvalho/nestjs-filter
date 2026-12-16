@@ -12,7 +12,15 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-filter/issues"
   },
-  "keywords": ["nestjs", "filter", "query", "builder", "react", "hook", "nuqs"],
+  "keywords": [
+    "nestjs",
+    "filter",
+    "query",
+    "builder",
+    "react",
+    "hook",
+    "nuqs"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,7 +37,11 @@
       "default": "./dist/nuqs.js"
     }
   },
-  "files": ["dist/", "README.md", "CHANGELOG.md"],
+  "files": [
+    "dist/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
     "build": "tsc -p tsconfig.json --incremental false",
@@ -50,14 +62,14 @@
   "devDependencies": {
     "@dudousxd/nestjs-filter-client": "workspace:*",
     "@testing-library/react": "16.3.3",
-    "@types/react": "18.3.32",
-    "@types/react-dom": "18.3.7",
-    "jsdom": "25.0.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.3.0",
     "nuqs": "2.10.3",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"

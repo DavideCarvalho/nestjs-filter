@@ -1,6 +1,6 @@
 import 'reflect-metadata';
-import { FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import type { GroupByCountBucket, GroupByCountItem } from '@dudousxd/nestjs-filter';
+import { FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import { MikroORM } from '@mikro-orm/core';
 import {
   Entity,

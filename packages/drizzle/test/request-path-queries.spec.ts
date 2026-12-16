@@ -1,8 +1,8 @@
 import 'reflect-metadata';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DrizzleQuery } from '../src/drizzle-query.js';
 import { DrizzleAdapter } from '../src/drizzle.adapter.js';
-import { type TestDb, createTestDb, users } from './fixtures/sqlite-schema.js';
+import { DrizzleQuery } from '../src/drizzle-query.js';
+import { createTestDb, type TestDb, users } from './fixtures/sqlite-schema.js';
 
 describe('DrizzleAdapter request-path queries', () => {
   let db: TestDb;

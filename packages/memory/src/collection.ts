@@ -15,13 +15,7 @@ import type { SchemaEntity } from '@dudousxd/nestjs-filter';
  *   runtime type instead.
  */
 export type MemoryFieldType =
-  | 'string'
-  | 'number'
-  | 'boolean'
-  | 'date'
-  | 'array'
-  | 'json'
-  | 'unknown';
+  'string' | 'number' | 'boolean' | 'date' | 'array' | 'json' | 'unknown';
 
 /** The scalar types an `array` field's elements can have. */
 export type MemoryScalarType = 'string' | 'number' | 'boolean' | 'date' | 'unknown';

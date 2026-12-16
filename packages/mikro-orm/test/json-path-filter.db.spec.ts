@@ -16,8 +16,8 @@
  */
 
 import 'reflect-metadata';
-import { FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import type { ColumnFilter } from '@dudousxd/nestjs-filter';
+import { FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import { JsonType, MikroORM } from '@mikro-orm/core';
 import {
   Entity,

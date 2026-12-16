@@ -344,10 +344,7 @@ describe('nestjsFilterCodegen transformRoutes (to-many aggregate fields)', () =>
  * lets each test swap in either the positional (`@OneToMany(() => Post, ...)`)
  * or object (`@OneToMany({ entity: () => Post, ... })`) decorator form.
  */
-function projectWithUnexpandedToManyRelation(options: {
-  relationDecl: string;
-  postBody: string;
-}) {
+function projectWithUnexpandedToManyRelation(options: { relationDecl: string; postBody: string }) {
   const project = inMemoryProject();
   const controllerPath = '/virtual/unexpanded.controller.ts';
   const filterPath = '/virtual/unexpanded.filter.ts';

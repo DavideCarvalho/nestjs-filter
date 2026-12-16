@@ -1,17 +1,17 @@
 import type { EntityFieldInfo, EntityRelationInfo } from '@dudousxd/nestjs-filter';
 import {
   type Column,
-  Many,
-  One,
-  type Relation,
-  Table,
-  type TablesRelationalConfig,
   createTableRelationsHelpers,
   extractTablesRelationalConfig,
   getTableColumns,
   getTableName,
   is,
+  Many,
   normalizeRelation,
+  One,
+  type Relation,
+  Table,
+  type TablesRelationalConfig,
 } from 'drizzle-orm';
 
 /**

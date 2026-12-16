@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { FilterFor, FilterModule, FilterRunner, Filterable } from '@dudousxd/nestjs-filter';
+import { Filterable, FilterFor, FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import { Collection, MikroORM } from '@mikro-orm/core';
 import {
   Entity,
@@ -15,8 +15,8 @@ import { SqliteDriver } from '@mikro-orm/sqlite';
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { afterEach, describe, expect, it } from 'vitest';
-import { MikroOrmFilter } from '../src/mikro-orm-filter.js';
 import { MikroOrmAdapter } from '../src/mikro-orm.adapter.js';
+import { MikroOrmFilter } from '../src/mikro-orm-filter.js';
 import { MikroOrmFilterModule } from '../src/module.js';
 
 // ─── Entity ─────────────────────────────────────────────────────────────────────

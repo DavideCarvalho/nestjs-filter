@@ -1,21 +1,21 @@
 import 'reflect-metadata';
 import {
   Computed,
+  Filterable,
   FilterFor,
   FilterModule,
   FilterRunner,
-  Filterable,
   Relations,
 } from '@dudousxd/nestjs-filter';
 import { Injectable } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { eq, gte, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { DrizzleAdapter } from '../src/drizzle.adapter.js';
 import { DrizzleFilter } from '../src/drizzle-filter.js';
 import type { DrizzleQuery } from '../src/drizzle-query.js';
-import { DrizzleAdapter } from '../src/drizzle.adapter.js';
 import { drizzleAdapter } from '../src/module.js';
-import { type TestDb, createTestDb, posts, users } from './fixtures/sqlite-schema.js';
+import { createTestDb, posts, type TestDb, users } from './fixtures/sqlite-schema.js';
 
 // ─── Filters ────────────────────────────────────────────────────────────────
 

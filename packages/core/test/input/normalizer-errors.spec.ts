@@ -8,7 +8,7 @@ describe('normalizeInput — error / edge paths', () => {
     const input = JSON.parse('{"__proto__": {"admin": true}, "safe": "value"}');
     const out = normalizeInput(input, { normalizer: 'camelCase' });
     expect(out).toEqual({ safe: 'value' });
-    expect(Object.prototype.hasOwnProperty.call(out, '__proto__')).toBe(false);
+    expect(Object.hasOwn(out, '__proto__')).toBe(false);
     // Ensure the global Object.prototype was not polluted
     expect((Object.prototype as any).admin).toBeUndefined();
   });

@@ -1,11 +1,11 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import { filterQuery } from '../../src/filter-query-builder.js';
 import type {
   FilterQueryResult,
   GroupByCountSpec,
   SortItem,
   UnpagedFilterQuery,
 } from '../../src/filter-query-builder.js';
+import { filterQuery } from '../../src/filter-query-builder.js';
 
 /**
  * Drops the `string`/`number` index signature so a type's *named* keys can be

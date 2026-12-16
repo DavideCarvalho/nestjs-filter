@@ -1,13 +1,13 @@
 import 'reflect-metadata';
-import { FilterFor, FilterModule, FilterRunner, Filterable } from '@dudousxd/nestjs-filter';
+import { Filterable, FilterFor, FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Column, DataSource, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { afterEach, describe, expect, it } from 'vitest';
 import { TypeOrmFilterModule } from '../src/module.js';
-import { TypeOrmFilter } from '../src/typeorm-filter.js';
 import { TypeOrmAdapter } from '../src/typeorm.adapter.js';
+import { TypeOrmFilter } from '../src/typeorm-filter.js';
 
 // ─── Entity ─────────────────────────────────────────────────────────────────────
 

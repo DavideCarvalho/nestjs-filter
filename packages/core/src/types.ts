@@ -50,8 +50,7 @@ export type ComputedSource = string | ((ctx: ComputedContext) => ComputedReturn)
  *   computed value. Unlike `type`, this DOES affect the emitted query.
  *   Defaults to `false` (filter/sort-only, the historical behavior). */
 export type ComputedEntry =
-  | ComputedSource
-  | { source: ComputedSource; type?: FilterFieldTypeHint; project?: boolean };
+  ComputedSource | { source: ComputedSource; type?: FilterFieldTypeHint; project?: boolean };
 
 export type ComputedMap = Record<string, ComputedEntry>;
 

@@ -1,10 +1,10 @@
 import 'reflect-metadata';
 import {
+  Filterable,
   FilterFor,
   FilterMethodException,
   FilterModule,
   FilterRunner,
-  Filterable,
 } from '@dudousxd/nestjs-filter';
 import { MikroORM } from '@mikro-orm/core';
 import {

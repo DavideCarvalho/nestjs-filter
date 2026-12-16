@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   AGGREGATE_COLUMN_FNS,
-  DATE_COLUMN_TYPE_CLASSES,
-  ORDERED_AGGREGATE_COLUMN_FNS,
   aggregateFnsForColumnType,
+  DATE_COLUMN_TYPE_CLASSES,
   isDateColumnType,
+  ORDERED_AGGREGATE_COLUMN_FNS,
 } from '../src/aggregate/aggregate-rules.js';
 
 /**

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   type CursorPageResponse,
-  type OffsetPage,
   filterQuery,
   filterQueryToQueryString,
   nextCursorPageParam,
   nextOffsetPageParam,
+  type OffsetPage,
   prevCursorPageParam,
   prevOffsetPageParam,
 } from '../src/index.js';

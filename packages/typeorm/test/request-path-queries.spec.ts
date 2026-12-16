@@ -1,6 +1,6 @@
 import 'reflect-metadata';
-import { Column, DataSource, Entity, type Logger, PrimaryGeneratedColumn } from 'typeorm';
 import type { SelectQueryBuilder } from 'typeorm';
+import { Column, DataSource, Entity, type Logger, PrimaryGeneratedColumn } from 'typeorm';
 import { afterEach, describe, expect, it } from 'vitest';
 import { TypeOrmAdapter } from '../src/typeorm.adapter.js';
 

@@ -1,6 +1,5 @@
 import 'reflect-metadata';
-import { Controller, Get, Module, UseFilters } from '@nestjs/common';
-import { Injectable } from '@nestjs/common';
+import { Controller, Get, Injectable, Module, UseFilters } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import { IsNumber, IsOptional, IsString } from 'class-validator';

@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import { filterQuery } from '../../src/filter-query-builder.js';
 import type { FilterQueryResult } from '../../src/filter-query-builder.js';
+import { filterQuery } from '../../src/filter-query-builder.js';
 import type { ColumnFilter, ColumnFilterClause, ColumnFilterGroup } from '../../src/types.js';
 
 /**

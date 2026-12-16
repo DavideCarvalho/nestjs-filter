@@ -1,4 +1,4 @@
-import type { ColumnFilter, SortItem } from '@dudousxd/nestjs-filter';
+import type { ColumnFilter } from '@dudousxd/nestjs-filter';
 import type { MemoryCollection } from './collection.js';
 import { sortCompare } from './evaluate.js';
 

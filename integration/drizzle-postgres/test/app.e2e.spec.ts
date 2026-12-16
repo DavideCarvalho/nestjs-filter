@@ -5,7 +5,7 @@ import { sql } from 'drizzle-orm';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
-import { DRIZZLE, type Database } from '../src/database.module.js';
+import { type Database, DRIZZLE } from '../src/database.module.js';
 import { DDL, posts, users } from '../src/schema.js';
 
 describe('Drizzle + PostgreSQL integration', () => {

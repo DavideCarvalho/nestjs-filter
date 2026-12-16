@@ -1,10 +1,10 @@
+import type { ColumnFilter } from '@dudousxd/nestjs-filter';
 import {
-  MAX_FILTER_DEPTH,
   escapeLike,
   hasArrayPathSegment,
+  MAX_FILTER_DEPTH,
   normalizeOperator,
 } from '@dudousxd/nestjs-filter';
-import type { ColumnFilter } from '@dudousxd/nestjs-filter';
 
 /**
  * Dialect-dependent knobs the adapter feeds in so the resolver can emit

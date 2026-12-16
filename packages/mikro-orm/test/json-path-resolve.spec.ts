@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { JsonType, MikroORM } from '@mikro-orm/core';
+import { MikroORM } from '@mikro-orm/core';
 import {
   Entity,
   PrimaryKey,

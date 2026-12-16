@@ -6,7 +6,7 @@
  * into `version-packages` closes that gap; `--check` in `release` makes a publish fail rather
  * than ship a number that lies about itself.
  */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const PACKAGES = join(import.meta.dirname, '..', 'packages');
