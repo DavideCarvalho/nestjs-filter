@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       clickhouse:
-        image: clickhouse/clickhouse-server:25.12
+        image: clickhouse/clickhouse-server:26.7
         env:
           CLICKHOUSE_USER: test
           CLICKHOUSE_PASSWORD: test
