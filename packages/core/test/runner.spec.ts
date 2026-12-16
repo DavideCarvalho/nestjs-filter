@@ -684,7 +684,7 @@ describe('FilterRunner.apply', () => {
     const includeCalls: string[][] = [];
     const includeAdapter: FilterAdapter = {
       createQueryBuilder: () => makeMockQB(),
-      applyIncludes(qb, includes) {
+      applyIncludes(_qb, includes) {
         includeCalls.push(includes);
       },
       getEntityRelations: () => [{ name: 'posts', targetEntity: 'Post', type: 'one-to-many' }],
@@ -713,7 +713,7 @@ describe('FilterRunner.apply', () => {
     const includeCalls: string[][] = [];
     const includeAdapter: FilterAdapter = {
       createQueryBuilder: () => makeMockQB(),
-      applyIncludes(qb, includes) {
+      applyIncludes(_qb, includes) {
         includeCalls.push(includes);
       },
       getEntityRelations: () => [
@@ -744,7 +744,7 @@ describe('FilterRunner.apply', () => {
     const includeCalls: string[][] = [];
     const includeAdapter: FilterAdapter = {
       createQueryBuilder: () => makeMockQB(),
-      applyIncludes(qb, includes) {
+      applyIncludes(_qb, includes) {
         includeCalls.push(includes);
       },
       getEntityRelations: () => [{ name: 'posts', targetEntity: 'Post', type: 'one-to-many' }],
@@ -778,7 +778,7 @@ describe('FilterRunner.apply', () => {
     const includeCalls: string[][] = [];
     const includeAdapter: FilterAdapter = {
       createQueryBuilder: () => makeMockQB(),
-      applyIncludes(qb, includes) {
+      applyIncludes(_qb, includes) {
         includeCalls.push(includes);
       },
       getEntityRelations: () => [{ name: 'posts', targetEntity: 'Post', type: 'one-to-many' }],
@@ -818,7 +818,7 @@ describe('FilterRunner.apply', () => {
     const includeCalls: string[][] = [];
     const includeAdapter: FilterAdapter = {
       createQueryBuilder: () => makeMockQB(),
-      applyIncludes(qb, includes) {
+      applyIncludes(_qb, includes) {
         includeCalls.push(includes);
       },
       getEntityRelations: () => [
@@ -857,7 +857,7 @@ describe('FilterRunner.apply', () => {
         { name: 'email', columnName: 'email', type: 'string' as const },
         { name: 'age', columnName: 'age', type: 'number' as const },
       ],
-      applySearch(qb, term, columns) {
+      applySearch(_qb, term, columns) {
         searchCalls.push({ term, columns });
       },
     };
@@ -888,7 +888,7 @@ describe('FilterRunner.apply', () => {
     const searchCalls: Array<{ term: string; columns: string[] }> = [];
     const searchAdapter: FilterAdapter = {
       createQueryBuilder: () => makeMockQB(),
-      applySearch(qb, term, columns) {
+      applySearch(_qb, term, columns) {
         searchCalls.push({ term, columns });
       },
     };
@@ -921,7 +921,7 @@ describe('FilterRunner.apply', () => {
     const vectorCalls: Array<{ term: string; column: string }> = [];
     const vectorAdapter: FilterAdapter = {
       createQueryBuilder: () => makeMockQB(),
-      applyVectorSearch(qb, term, column) {
+      applyVectorSearch(_qb, term, column) {
         vectorCalls.push({ term, column });
       },
     };
@@ -954,7 +954,7 @@ describe('FilterRunner.apply', () => {
     const searchCalls: unknown[] = [];
     const searchAdapter: FilterAdapter = {
       createQueryBuilder: () => makeMockQB(),
-      applySearch(qb, term, columns) {
+      applySearch(_qb, term, columns) {
         searchCalls.push({ term, columns });
       },
     };

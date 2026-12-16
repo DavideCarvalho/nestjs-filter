@@ -1,7 +1,7 @@
 import { FilterModule } from '@dudousxd/nestjs-filter';
 import { DrizzleFilterModule } from '@dudousxd/nestjs-filter-drizzle';
 import { Module } from '@nestjs/common';
-import { DRIZZLE, DatabaseModule } from './database.module.js';
+import { DatabaseModule, DRIZZLE } from './database.module.js';
 import { UserFilter } from './user.filter.js';
 import { UsersController } from './users.controller.js';
 

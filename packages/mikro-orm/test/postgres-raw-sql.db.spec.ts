@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { FilterModule, FilterRunner, Filterable } from '@dudousxd/nestjs-filter';
+import { Filterable, FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import { Collection, MikroORM } from '@mikro-orm/core';
 import {
   Entity,
@@ -15,8 +15,8 @@ import { PostgreSqlDriver } from '@mikro-orm/postgresql';
 import { Injectable } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { MikroOrmFilter } from '../src/mikro-orm-filter.js';
 import { MikroOrmAdapter } from '../src/mikro-orm.adapter.js';
+import { MikroOrmFilter } from '../src/mikro-orm-filter.js';
 import { MikroOrmFilterModule } from '../src/module.js';
 
 @Entity({ tableName: 'agg_pg_tags' })

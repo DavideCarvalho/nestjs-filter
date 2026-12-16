@@ -30,10 +30,7 @@ function makeMockQB(): MockQB {
   return qb;
 }
 
-function makeContext(opts: {
-  tenantId?: string;
-  userRef?: UserRef;
-}): ContextAccessor {
+function makeContext(opts: { tenantId?: string; userRef?: UserRef }): ContextAccessor {
   return {
     traceId: () => undefined,
     tenantId: () => opts.tenantId,

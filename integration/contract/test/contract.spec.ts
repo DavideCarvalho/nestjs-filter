@@ -3,9 +3,9 @@ import type { CursorPage } from '@dudousxd/nestjs-filter';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   type ContractDialect,
-  type StartedBackend,
   isDockerAvailable,
   resolveDialect,
+  type StartedBackend,
   startBackend,
 } from '../src/db-backend.js';
 import { createDrizzleHarness } from '../src/drizzle-harness.js';

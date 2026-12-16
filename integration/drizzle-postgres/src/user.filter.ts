@@ -1,4 +1,4 @@
-import { FilterFor, Filterable, Relations } from '@dudousxd/nestjs-filter';
+import { Filterable, FilterFor, Relations } from '@dudousxd/nestjs-filter';
 import { DrizzleFilter } from '@dudousxd/nestjs-filter-drizzle';
 import { Injectable } from '@nestjs/common';
 import { Type } from 'class-transformer';

@@ -1,10 +1,10 @@
 import 'reflect-metadata';
 import {
+  escapeLike,
+  Filterable,
   FilterFor,
   FilterModule,
   FilterRunner,
-  Filterable,
-  escapeLike,
 } from '@dudousxd/nestjs-filter';
 import { Collection, MikroORM } from '@mikro-orm/core';
 import {
@@ -20,7 +20,7 @@ import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { SqliteDriver } from '@mikro-orm/sqlite';
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { MikroOrmFilter } from '../src/mikro-orm-filter.js';
 import { MikroOrmFilterModule } from '../src/module.js';
 

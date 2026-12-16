@@ -12,7 +12,14 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-filter/issues"
   },
-  "keywords": ["nestjs", "filter", "query", "client", "builder", "tanstack-intent"],
+  "keywords": [
+    "nestjs",
+    "filter",
+    "query",
+    "client",
+    "builder",
+    "tanstack-intent"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,7 +36,10 @@
       "default": "./dist/tanstack.js"
     }
   },
-  "files": ["dist/", "skills"],
+  "files": [
+    "dist/",
+    "skills"
+  ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
     "build": "tsc -p tsconfig.json --incremental false",
@@ -46,9 +56,9 @@
     }
   },
   "devDependencies": {
-    "@tanstack/table-core": "8.21.3",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "@tanstack/table-core": "9.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"

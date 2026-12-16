@@ -61,15 +61,18 @@ describe('FilterRunner.findAndCount with a distinct projection (TypeORM)', () =>
     if (ds?.isInitialized) await ds.destroy();
   });
 
-  it('does not throw entity-hydration errors on a PK-less distinct projection ' +
-    '(latent bug: getResultAndCount hydrates entities, which requires an identifier)', async () => {
-    await createModule();
-    await seed();
+  it(
+    'does not throw entity-hydration errors on a PK-less distinct projection ' +
+      '(latent bug: getResultAndCount hydrates entities, which requires an identifier)',
+    async () => {
+      await createModule();
+      await seed();
 
-    await expect(
-      runner.findAndCount(Item, { filter: {}, distinct: 'status' }),
-    ).resolves.not.toThrow();
-  });
+      await expect(
+        runner.findAndCount(Item, { filter: {}, distinct: 'status' }),
+      ).resolves.not.toThrow();
+    },
+  );
 
   it('returns exactly the distinct values of the requested field, plus the distinct-tuple total', async () => {
     await createModule();

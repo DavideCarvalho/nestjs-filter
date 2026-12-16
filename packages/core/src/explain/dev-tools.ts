@@ -162,9 +162,7 @@ export function identifyFilters(
 
 /** The outcome of {@link findFilter}. */
 export type FilterLookup =
-  | { found: IdentifiedFilter }
-  | { ambiguous: IdentifiedFilter[] }
-  | { missing: true };
+  { found: IdentifiedFilter } | { ambiguous: IdentifiedFilter[] } | { missing: true };
 
 /**
  * Finds a filter by id, then by class name (exact, then case-insensitive, then without `Filter`).

@@ -12,7 +12,12 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-filter/issues"
   },
-  "keywords": ["nestjs", "filter", "codegen", "extension"],
+  "keywords": [
+    "nestjs",
+    "filter",
+    "codegen",
+    "extension"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
   "main": "./dist/index.js",
@@ -24,7 +29,9 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist/"],
+  "files": [
+    "dist/"
+  ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
     "build": "tsc -p tsconfig.json --incremental false",
@@ -33,17 +40,17 @@
   },
   "peerDependencies": {
     "@dudousxd/nestjs-codegen": ">=0.18.0",
-    "@dudousxd/nestjs-filter-client": ">=1.25.0",
-    "@dudousxd/nestjs-filter": ">=1.19.0"
+    "@dudousxd/nestjs-filter": ">=1.19.0",
+    "@dudousxd/nestjs-filter-client": ">=1.25.0"
   },
   "dependencies": {
     "ts-morph": "28.0.0"
   },
   "devDependencies": {
     "@dudousxd/nestjs-codegen": "0.32.0",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7",
-    "@dudousxd/nestjs-filter": "workspace:*"
+    "@dudousxd/nestjs-filter": "workspace:*",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"

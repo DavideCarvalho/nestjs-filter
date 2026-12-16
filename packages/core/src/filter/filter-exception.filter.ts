@@ -7,7 +7,7 @@ import {
   Optional,
 } from '@nestjs/common';
 import { FilterValidationException } from '../errors/exceptions.js';
-import { type FilterTranslator, I18N_SERVICE, filterMessage } from '../i18n/filter-i18n.js';
+import { type FilterTranslator, filterMessage, I18N_SERVICE } from '../i18n/filter-i18n.js';
 
 /**
  * Turns a {@link FilterValidationException} into a 400. The `message` is

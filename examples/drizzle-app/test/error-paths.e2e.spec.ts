@@ -25,9 +25,9 @@ describe('drizzle example app — error / security paths (e2e)', () => {
       db.insert(users).values(values).returning().get();
 
     const alice = insertUser({ name: 'Alice', age: 30, role: 'admin', active: true });
-    const bob = insertUser({ name: 'Bob', age: 25, role: 'user', active: true });
+    const _bob = insertUser({ name: 'Bob', age: 25, role: 'user', active: true });
     insertUser({ name: 'Charlie', age: 35, role: 'moderator', active: false });
-    const diana = insertUser({ name: 'Diana', age: 22, role: 'user', active: true });
+    const _diana = insertUser({ name: 'Diana', age: 22, role: 'user', active: true });
 
     db.insert(posts)
       .values([

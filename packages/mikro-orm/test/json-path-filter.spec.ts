@@ -1,6 +1,6 @@
 import 'reflect-metadata';
-import { FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import type { ColumnFilter } from '@dudousxd/nestjs-filter';
+import { FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import { JsonType, MikroORM } from '@mikro-orm/core';
 import {
   Entity,
@@ -11,7 +11,7 @@ import {
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { SqliteDriver } from '@mikro-orm/sqlite';
 import { Test } from '@nestjs/testing';
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { MikroOrmAdapter } from '../src/mikro-orm.adapter.js';
 import { MikroOrmFilterModule } from '../src/module.js';
 

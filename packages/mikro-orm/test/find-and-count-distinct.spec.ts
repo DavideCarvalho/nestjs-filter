@@ -69,20 +69,23 @@ describe('FilterRunner.findAndCount with a distinct projection (MikroORM)', () =
     if (orm) await orm.close(true);
   });
 
-  it('does not throw entity-hydration errors on a PK-less distinct projection ' +
-    '(latent bug: getResultAndCount hydrates entities, which requires an identifier)', async () => {
-    await createModule();
-    await seed();
+  it(
+    'does not throw entity-hydration errors on a PK-less distinct projection ' +
+      '(latent bug: getResultAndCount hydrates entities, which requires an identifier)',
+    async () => {
+      await createModule();
+      await seed();
 
-    // Today, findAndCount routes every request — distinct or not — through
-    // adapter.getResultAndCount(), which calls MikroORM's getResultAndCount()
-    // and tries to hydrate rows into `Item` entities. A `SELECT DISTINCT status`
-    // projection has no primary key column selected, so MikroORM's unit-of-work
-    // throws trying to merge the hydrated result without an identifier.
-    await expect(
-      runner.findAndCount(Item, { filter: {}, distinct: 'status' }),
-    ).resolves.not.toThrow();
-  });
+      // Today, findAndCount routes every request — distinct or not — through
+      // adapter.getResultAndCount(), which calls MikroORM's getResultAndCount()
+      // and tries to hydrate rows into `Item` entities. A `SELECT DISTINCT status`
+      // projection has no primary key column selected, so MikroORM's unit-of-work
+      // throws trying to merge the hydrated result without an identifier.
+      await expect(
+        runner.findAndCount(Item, { filter: {}, distinct: 'status' }),
+      ).resolves.not.toThrow();
+    },
+  );
 
   it('returns exactly the distinct values of the requested field, plus the distinct-tuple total', async () => {
     await createModule();

@@ -351,7 +351,7 @@ export function rejectUnknownParams(query: Query, allowed: readonly string[]): v
     const name = bracket > 0 ? key.slice(0, bracket) : key;
     if (known.has(name)) continue;
     const accepted = allowed.length > 0 ? quoteList(allowed) : '(none)';
-    const legacy = Object.prototype.hasOwnProperty.call(LEGACY_PARAMS, name)
+    const legacy = Object.hasOwn(LEGACY_PARAMS, name)
       ? (LEGACY_PARAMS[name] as readonly string[])
       : undefined;
     let hint: string;

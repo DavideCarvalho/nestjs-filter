@@ -1,11 +1,10 @@
 import 'reflect-metadata';
 import {
+  Filterable,
   FilterFor,
   FilterMethodException,
   FilterModule,
   FilterRunner,
-  Filterable,
-  escapeLike,
 } from '@dudousxd/nestjs-filter';
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';

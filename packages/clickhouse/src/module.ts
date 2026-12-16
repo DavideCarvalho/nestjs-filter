@@ -1,7 +1,7 @@
 import { FILTER_ADAPTER_IMPL } from '@dudousxd/nestjs-filter';
 import { type DynamicModule, Global, type InjectionToken, Module } from '@nestjs/common';
-import type { ClickHouseClientLike } from './clickhouse-query.js';
 import { ClickHouseAdapter, type ClickHouseAdapterOptions } from './clickhouse.adapter.js';
+import type { ClickHouseClientLike } from './clickhouse-query.js';
 
 /**
  * Where the adapter gets its ClickHouse client: the token of a provider holding it

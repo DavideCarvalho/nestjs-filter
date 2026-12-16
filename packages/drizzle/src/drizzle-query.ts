@@ -1,12 +1,9 @@
 import {
   type AnyColumn,
-  Column,
-  SQL,
-  type SQLWrapper,
-  type Table,
   aliasedTable,
   and,
   asc,
+  Column,
   count,
   eq,
   exists,
@@ -14,11 +11,14 @@ import {
   inArray,
   is,
   isNull,
+  SQL,
+  type SQLWrapper,
   sql,
+  type Table,
 } from 'drizzle-orm';
-import { coerceValue } from './operator-resolver.js';
 import type { DrizzleDialect } from './operator-resolver.js';
-import { type DrizzleSchemaMetadata, type ResolvedRelation, columnOf } from './schema-metadata.js';
+import { coerceValue } from './operator-resolver.js';
+import { columnOf, type DrizzleSchemaMetadata, type ResolvedRelation } from './schema-metadata.js';
 import type { DrizzleDatabase } from './types.js';
 
 /**
@@ -591,7 +591,7 @@ export async function loadRelations(
 
   for (const [name, nested] of groups) {
     const relation = context.metadata.relation(table, name);
-    if (!relation || relation.sourceColumns.length !== 1) continue;
+    if (relation?.sourceColumns.length !== 1) continue;
     const sourceKey = context.metadata.keyOf(table, relation.sourceColumns[0]!);
     const targetColumn = relation.targetColumns[0]!;
     const targetKey = context.metadata.keyOf(relation.target, targetColumn);

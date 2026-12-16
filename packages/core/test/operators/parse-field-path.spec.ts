@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  InvalidColumnFilterError,
   hasArrayPathSegment,
+  InvalidColumnFilterError,
   isValidFieldPath,
   parseFieldPath,
 } from '../../src/operators/validate-column-filter.js';

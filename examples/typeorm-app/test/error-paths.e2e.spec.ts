@@ -26,9 +26,9 @@ describe('typeorm example app — error / security paths (e2e)', () => {
     const postRepo = ds.getRepository(Post);
 
     const alice = await userRepo.save({ name: 'Alice', age: 30, role: 'admin', active: true });
-    const bob = await userRepo.save({ name: 'Bob', age: 25, role: 'user', active: true });
+    const _bob = await userRepo.save({ name: 'Bob', age: 25, role: 'user', active: true });
     await userRepo.save({ name: 'Charlie', age: 35, role: 'moderator', active: false });
-    const diana = await userRepo.save({ name: 'Diana', age: 22, role: 'user', active: true });
+    const _diana = await userRepo.save({ name: 'Diana', age: 22, role: 'user', active: true });
 
     await postRepo.save([
       { title: 'GraphQL Tips', status: 'published', author: alice },

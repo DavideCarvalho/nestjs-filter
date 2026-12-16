@@ -3,9 +3,9 @@ import {
   type ComputedContext,
   FILTER_ADAPTER,
   type FilterAdapter,
+  Filterable,
   FilterModule,
   FilterRunner,
-  Filterable,
   type GroupByCountBucket,
   type GroupByCountItem,
 } from '@dudousxd/nestjs-filter';
@@ -23,8 +23,8 @@ import { SqliteDriver } from '@mikro-orm/sqlite';
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { afterEach, describe, expect, expectTypeOf, it } from 'vitest';
-import { MikroOrmFilter } from '../src/mikro-orm-filter.js';
 import { MikroOrmAdapter } from '../src/mikro-orm.adapter.js';
+import { MikroOrmFilter } from '../src/mikro-orm-filter.js';
 import { MikroOrmFilterModule } from '../src/module.js';
 
 // ─── Entities ───────────────────────────────────────────────────────────────────

@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 import {
   type ComputedContext,
+  Filterable,
   FilterModule,
   FilterRunner,
-  Filterable,
 } from '@dudousxd/nestjs-filter';
 import { Collection, MikroORM, raw } from '@mikro-orm/core';
 import {

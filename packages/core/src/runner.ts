@@ -9,7 +9,6 @@ import {
 } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import type {
-  EntityFieldInfo,
   FieldExtent,
   FieldExtentField,
   FilterAdapter,
@@ -21,8 +20,8 @@ import { runWithFilterState } from './als-store.js';
 import type { ContextAccessor } from './context-accessor.js';
 import { resolveFieldAlias } from './decorator/aliases.js';
 import {
-  type NormalizedAllowed,
   allowedFieldNames,
+  type NormalizedAllowed,
   normalizeAllowed,
 } from './decorator/allowed.js';
 import { getComputedMap, getComputedOptsMap } from './decorator/computed.decorator.js';
@@ -40,13 +39,13 @@ import {
   type FilterExplanation,
   type ParsedFilterRequest,
   type RecordedCondition,
-  type ValueDescriber,
   recordingAdapter,
   recordingBuilder,
   rejectionOf,
   show,
+  type ValueDescriber,
 } from './explain/explain.js';
-import { type FilterTranslator, I18N_SERVICE, filterMessage } from './i18n/filter-i18n.js';
+import { type FilterTranslator, filterMessage, I18N_SERVICE } from './i18n/filter-i18n.js';
 import type { FilterMessageKey } from './i18n/messages.js';
 import { expandBracketKeys } from './input/bracket-keys.js';
 import { resolveDispatchTarget } from './input/dispatcher.js';
@@ -1803,7 +1802,7 @@ export class FilterRunner {
     entity: FilterEntity,
     input: unknown,
     qb: Q,
-    context: FilterContext = {},
+    _context: FilterContext = {},
     internal: {
       skipSortAndPagination?: boolean;
       native?: boolean;

@@ -17,14 +17,14 @@ import {
   unalias,
 } from './clickhouse-query.js';
 import {
-  type OperatorTarget,
   andAll,
   compileColumnFilters,
   compileFieldOperator,
   compileOperator,
+  type OperatorTarget,
   referencedFields,
 } from './sql.js';
-import { type ClickHouseTable, type ResolvedClickHouseField, isClickHouseTable } from './table.js';
+import { type ClickHouseTable, isClickHouseTable, type ResolvedClickHouseField } from './table.js';
 
 /** Safe identifier, checked before any client-supplied name is looked up. */
 const SAFE_FIELD = /^[a-zA-Z_][a-zA-Z0-9_]*$/;

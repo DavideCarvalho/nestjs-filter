@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { FilterModule, FilterRunner, Filterable } from '@dudousxd/nestjs-filter';
+import { Filterable, FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import { Collection, DateType, MikroORM } from '@mikro-orm/core';
 import {
   Entity,

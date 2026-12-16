@@ -204,7 +204,7 @@ jobs:
       - name: Publish to npm
         if: steps.version.outputs.superseded != 'true'
         id: changesets
-        uses: changesets/action@v1.9.0
+        uses: changesets/action@v2.2.0
         with:
           publish: pnpm release
         env:

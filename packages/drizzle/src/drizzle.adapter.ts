@@ -4,6 +4,7 @@ import {
   type ComputedSource,
   type EntityFieldInfo,
   type EntityRelationInfo,
+  escapeLike,
   type FieldExtent,
   type FieldExtentField,
   type FilterAdapter,
@@ -11,21 +12,16 @@ import {
   type GroupByCountField,
   type SortItem,
   type VectorSearchOptions,
-  escapeLike,
   valueToColumnFilters,
 } from '@dudousxd/nestjs-filter';
 import { aggregateDistinctAlias } from '@dudousxd/nestjs-filter/aggregate';
 import { Logger } from '@nestjs/common';
 import {
-  Column,
-  Param,
-  SQL,
-  StringChunk,
-  Table,
   aliasedTable,
   and,
   asc,
   avg,
+  Column,
   count,
   desc,
   eq,
@@ -39,7 +35,11 @@ import {
   max,
   min,
   or,
+  Param,
+  SQL,
+  StringChunk,
   sql,
+  Table,
 } from 'drizzle-orm';
 import { MySqlDatabase } from 'drizzle-orm/mysql-core';
 import { PgDatabase } from 'drizzle-orm/pg-core';
@@ -48,17 +48,17 @@ import {
   DrizzleQuery,
   DrizzleQueryContext,
   type DrizzleRow,
-  type SelectionValue,
   loadRelations,
+  type SelectionValue,
 } from './drizzle-query.js';
 import {
-  type DrizzleDialect,
   buildColumnFiltersCondition,
   buildOperatorCondition,
   coerceValue,
+  type DrizzleDialect,
   likeCondition,
 } from './operator-resolver.js';
-import { DrizzleSchemaMetadata, type ResolvedRelation, columnOf } from './schema-metadata.js';
+import { columnOf, DrizzleSchemaMetadata, type ResolvedRelation } from './schema-metadata.js';
 import type { DrizzleDatabase } from './types.js';
 
 /**
@@ -317,7 +317,7 @@ export class DrizzleAdapter implements FilterAdapter {
     build: (column: Column) => SQL | undefined,
   ): SQL | undefined {
     const relation = this.metadata.relation(q.baseTable, relationName);
-    if (!relation || relation.sourceColumns.length !== 1) return undefined;
+    if (relation?.sourceColumns.length !== 1) return undefined;
     if (relation.kind === 'many-to-one') {
       const key = this.metadata.keyOf(q.baseTable, relation.sourceColumns[0]!);
       const column = key ? q.column(key) : undefined;
@@ -652,7 +652,7 @@ export class DrizzleAdapter implements FilterAdapter {
     aggregate: AggregatePath,
   ): { expression: SQL; encoder?: Column } {
     const relation = this.metadata.relation(q.baseTable, aggregate.relation);
-    if (!relation || relation.kind !== 'one-to-many') {
+    if (relation?.kind !== 'one-to-many') {
       throw new Error(
         `Aggregate relation "${aggregate.relation}" is not a to-many relation the Drizzle adapter can correlate.`,
       );

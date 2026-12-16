@@ -1,4 +1,4 @@
-import { FilterFor, Filterable, escapeLike } from '@dudousxd/nestjs-filter';
+import { escapeLike, Filterable, FilterFor } from '@dudousxd/nestjs-filter';
 import { TypeOrmFilter } from '@dudousxd/nestjs-filter-typeorm';
 import { Injectable } from '@nestjs/common';
 import { IsOptional, IsString } from 'class-validator';

@@ -3,16 +3,16 @@ import {
   type SetValues,
   type UseQueryStatesKeysMap,
   type UseQueryStatesOptions,
-  type Values,
   useQueryStates,
+  type Values,
 } from 'nuqs';
 import { useEffect, useRef } from 'react';
 import { type ReactiveFilterBuilder, useFilterQuery } from './use-filter-query.js';
 
 export {
-  useFilterTable,
   type FilterTable,
   type FilterTableConfig,
+  useFilterTable,
 } from './use-filter-table.js';
 
 /**

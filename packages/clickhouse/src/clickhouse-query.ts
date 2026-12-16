@@ -1,4 +1,4 @@
-import { ClickHouseParams, andAll } from './sql.js';
+import { andAll, ClickHouseParams } from './sql.js';
 import type { ClickHouseTable } from './table.js';
 
 /**

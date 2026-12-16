@@ -4,11 +4,11 @@ import {
   type ComputedSource,
   type EntityFieldInfo,
   type EntityRelationInfo,
+  escapeLike,
   type FilterAdapter,
   type GroupByCountField,
   type SortItem,
   type VectorSearchOptions,
-  escapeLike,
   valueToColumnFilters,
 } from '@dudousxd/nestjs-filter';
 import { aggregateDistinctAlias } from '@dudousxd/nestjs-filter/aggregate';
@@ -62,6 +62,27 @@ function nextKeysetSeq(qb: { expressionMap?: object }): number {
   const current = keysetCounters.get(key) ?? 0;
   keysetCounters.set(key, current + 1);
   return current;
+}
+
+function relationPathsToObject(paths: string[]): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const path of paths) {
+    const parts = path.split('.');
+    let cursor = out;
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i] as string;
+      if (i === parts.length - 1) {
+        cursor[part] = true;
+      } else {
+        const next = cursor[part];
+        if (typeof next !== 'object' || next === null) {
+          cursor[part] = {};
+        }
+        cursor = cursor[part] as Record<string, unknown>;
+      }
+    }
+  }
+  return out;
 }
 
 export class TypeOrmAdapter implements FilterAdapter {
@@ -195,7 +216,7 @@ export class TypeOrmAdapter implements FilterAdapter {
     }
   }
 
-  applyIncludes(qb: unknown, includes: string[], entity: Type<unknown>): void {
+  applyIncludes(qb: unknown, includes: string[], _entity: Type<unknown>): void {
     const queryBuilder = qb as SelectQueryBuilder<ObjectLiteral>;
     const rootAlias = queryBuilder.alias;
     for (const path of includes) {
@@ -215,7 +236,7 @@ export class TypeOrmAdapter implements FilterAdapter {
     }
   }
 
-  applySearch(qb: unknown, term: string, columns: string[], entity: Type<unknown>): void {
+  applySearch(qb: unknown, term: string, columns: string[], _entity: Type<unknown>): void {
     const queryBuilder = qb as SelectQueryBuilder<ObjectLiteral>;
     const alias = queryBuilder.alias;
     const escaped = `%${escapeLike(term)}%`;
@@ -1081,7 +1102,7 @@ export class TypeOrmAdapter implements FilterAdapter {
     // the loaded relations back onto the already-fetched rows.
     const loaded = (await this.dataSource.getRepository(entity).find({
       where: { [pk]: In(ids) },
-      relations,
+      relations: relationPathsToObject(relations) as never,
     })) as Array<Record<string, unknown>>;
     const byId = new Map(loaded.map((row) => [row[pk], row]));
     for (const row of typedRows) {

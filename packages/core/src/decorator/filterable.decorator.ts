@@ -1,11 +1,11 @@
 import 'reflect-metadata';
 import { FilterMissingEntityException } from '../errors/exceptions.js';
 import { FILTERABLE_METADATA } from '../tokens.js';
-import type { FilterMetadata, FilterableOptions } from '../types.js';
+import type { FilterableOptions, FilterMetadata } from '../types.js';
 
 export function Filterable(options: FilterableOptions): ClassDecorator {
   return (target) => {
-    if (!options || !options.entity) {
+    if (!options?.entity) {
       throw new FilterMissingEntityException(target.name || 'AnonymousFilter');
     }
     if (options.allowed && options.blocked) {

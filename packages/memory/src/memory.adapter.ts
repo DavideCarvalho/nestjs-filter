@@ -9,24 +9,24 @@ import {
   type FilterAdapter,
   type FilterEntity,
   type GroupByCountField,
-  type SortItem,
   isValidFieldPath,
   parseFieldPath,
+  type SortItem,
   valueToColumnFilters,
 } from '@dudousxd/nestjs-filter';
 import { aggregateDistinctAlias } from '@dudousxd/nestjs-filter/aggregate';
 import {
+  isMemoryCollection,
   type MemoryCollection,
   type MemoryRelationDefinition,
   type ResolvedMemoryField,
-  isMemoryCollection,
 } from './collection.js';
 import {
-  type OperandSpec,
   columnFiltersPredicate,
   compareValues,
   isNullish,
   matchesOperator,
+  type OperandSpec,
   sortCompare,
   textOf,
 } from './evaluate.js';

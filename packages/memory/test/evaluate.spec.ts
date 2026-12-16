@@ -1,6 +1,6 @@
 import type { ColumnFilter } from '@dudousxd/nestjs-filter';
 import { describe, expect, it } from 'vitest';
-import { type OperandSpec, matchesOperator, sortCompare } from '../src/evaluate.js';
+import { matchesOperator, type OperandSpec, sortCompare } from '../src/evaluate.js';
 
 const str: OperandSpec = { type: 'string', of: 'unknown' };
 const num: OperandSpec = { type: 'number', of: 'unknown' };

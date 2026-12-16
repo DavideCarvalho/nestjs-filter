@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { FilterFor, FilterModule, FilterRunner, Filterable } from '@dudousxd/nestjs-filter';
+import { Filterable, FilterFor, FilterModule, FilterRunner } from '@dudousxd/nestjs-filter';
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { and, eq, sql } from 'drizzle-orm';
@@ -7,8 +7,8 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
 import { Pool } from 'pg';
 import { describe, expect, it } from 'vitest';
-import { DrizzleFilter } from '../src/drizzle-filter.js';
 import { DrizzleAdapter } from '../src/drizzle.adapter.js';
+import { DrizzleFilter } from '../src/drizzle-filter.js';
 import { drizzleAdapter } from '../src/module.js';
 
 const pages = pgTable('pages', {
