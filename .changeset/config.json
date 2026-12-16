@@ -6,6 +6,7 @@
       "repo": "DavideCarvalho/nestjs-filter"
     }
   ],
+  "format": false,
   "commit": false,
   "fixed": [],
   "linked": [
