@@ -308,3 +308,40 @@ describe('@TenantScoped opt-in auto-scope', () => {
     expect(qb.calls).toEqual([['andWhere', { tenantId: 't' }]]);
   });
 });
+
+describe('FilterRunner without nestjs-context', () => {
+  @TenantScoped('tenantId', { required: true })
+  @Filterable({ entity: FakeEntity })
+  class ScopedFilter extends BaseFilter<MockQB> {}
+
+  it('finds an accessor registered later, and leaves Error.stackTraceLimit alone', async () => {
+    let registered: ContextAccessor | undefined;
+    const limits: number[] = [];
+    const moduleRef = {
+      resolve: async () => new ScopedFilter(),
+      get: (token: unknown) => {
+        if (token !== CONTEXT_ACCESSOR) throw new Error('unexpected lookup');
+        limits.push(Error.stackTraceLimit);
+        if (!registered) throw new Error('not registered');
+        return registered;
+      },
+    };
+    const runner = new FilterRunner(
+      moduleRef as never,
+      { validation: 'off' } as never,
+      makeAutoFieldAdapter(),
+    );
+    const before = Error.stackTraceLimit;
+    await expect(runner.apply(ScopedFilter, {}, makeMockQB())).rejects.toThrow(
+      TenantScopeUnavailableException,
+    );
+    expect(Error.stackTraceLimit).toBe(before);
+
+    registered = makeContext({ tenantId: 'acme' });
+    const qb = makeMockQB();
+    await runner.apply(ScopedFilter, {}, qb);
+    expect(qb.calls).toEqual([['andWhere', { tenantId: 'acme' }]]);
+    expect(Error.stackTraceLimit).toBe(before);
+    expect(limits).toEqual([0, 0]);
+  });
+});

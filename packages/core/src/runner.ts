@@ -301,10 +301,18 @@ export class FilterRunner {
    */
   private resolveContextAccessor(): ContextAccessor | undefined {
     if (this.contextAccessor) return this.contextAccessor;
+    // Without nestjs-context this misses on every request. The miss is not remembered: an accessor
+    // registered later (a lazy module) must scope `@TenantScoped` queries from then on. Only the
+    // stack trace Nest's exception would capture, which nobody reads, is skipped.
+    const { stackTraceLimit } = Error;
     try {
+      // `Reflect.set`: where `Error` is frozen this does nothing instead of throwing.
+      Reflect.set(Error, 'stackTraceLimit', 0);
       return this.moduleRef.get<ContextAccessor>(CONTEXT_ACCESSOR, { strict: false }) ?? undefined;
     } catch {
       return undefined;
+    } finally {
+      Reflect.set(Error, 'stackTraceLimit', stackTraceLimit);
     }
   }
 
