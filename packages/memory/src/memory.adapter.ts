@@ -21,11 +21,12 @@ import {
   type MemoryRelationDefinition,
   type ResolvedMemoryField,
 } from './collection.js';
+import { operatorTest } from './compile.js';
 import {
+  allOf,
   columnFiltersPredicate,
   compareValues,
   isNullish,
-  matchesOperator,
   type OperandSpec,
   sortCompare,
   textOf,
@@ -210,13 +211,12 @@ export class MemoryAdapter implements FilterAdapter {
     if (field) {
       if (rest.length === 0) {
         const spec: OperandSpec = { type: field.type, of: field.of };
-        return (row) => matchesOperator(field.get(row), filter, spec);
+        const test = operatorTest(filter, spec);
+        return (row) => test(field.get(row));
       }
       if (field.type !== 'json') return undefined;
-      return (row) =>
-        jsonValues(field.get(row), head.isArray, rest).some((value) =>
-          matchesOperator(value, filter, { type: 'unknown', of: 'unknown' }),
-        );
+      const test = operatorTest(filter, { type: 'unknown', of: 'unknown' });
+      return (row) => jsonValues(field.get(row), head.isArray, rest).some(test);
     }
     const relation = collection.relation(head.name);
     if (!relation) return undefined;
@@ -226,8 +226,8 @@ export class MemoryAdapter implements FilterAdapter {
       const key = target.primaryKey ? target.field(target.primaryKey) : undefined;
       if (!key) return undefined;
       const spec: OperandSpec = { type: key.type, of: key.of };
-      return (row) =>
-        relatedRows(relation, row).some((r) => matchesOperator(key.get(r), filter, spec));
+      const test = operatorTest(filter, spec);
+      return (row) => relatedRows(relation, row).some((r) => test(key.get(r)));
     }
     const inner = this.segmentsPredicate(target, rest, filter);
     if (!inner) return undefined;
@@ -273,7 +273,7 @@ export class MemoryAdapter implements FilterAdapter {
     const predicates = valueToColumnFilters(field, value)
       .map((f) => this.pathPredicate(q.collection, field, f))
       .filter((p): p is RowPredicate<AnyRow> => p !== undefined);
-    if (predicates.length > 0) q.where((row) => predicates.every((p) => p(row)));
+    if (predicates.length > 0) q.where(allOf(predicates));
   }
 
   applyAutoRelationField(qb: unknown, relationName: string, field: string, value: unknown): void {
@@ -289,7 +289,8 @@ export class MemoryAdapter implements FilterAdapter {
       .map((f) => this.pathPredicate(target, field, f))
       .filter((p): p is RowPredicate<AnyRow> => p !== undefined);
     if (predicates.length === 0) return;
-    q.where((row) => relatedRows(relation, row).some((r) => predicates.every((p) => p(r))));
+    const matches = allOf(predicates);
+    q.where((row) => relatedRows(relation, row).some((r) => matches(r)));
   }
 
   async applyRelationConstraint(
@@ -417,7 +418,8 @@ export class MemoryAdapter implements FilterAdapter {
     // null-aware ordering the sort uses, so paging walks exactly the sorted sequence.
     q.where((row) => {
       for (let i = 0; i < keyset.length; i++) {
-        const cmp = sortCompare(accessors[i]!(row), coerceLike(accessors[i]!(row), values[i]));
+        const actual = accessors[i]!(row);
+        const cmp = sortCompare(actual, coerceLike(actual, values[i]));
         const directed = keyset[i]!.direction === 'desc' ? -cmp : cmp;
         if (directed > 0) return true;
         if (directed < 0) return false;
@@ -475,12 +477,12 @@ export class MemoryAdapter implements FilterAdapter {
   applyComputedField(qb: unknown, source: ComputedSource, value: unknown): void {
     const q = asQuery(qb);
     const read = this.computedAccessor(source, q);
-    const filters = valueToColumnFilters('computed', value);
-    const spec: OperandSpec = { type: 'unknown', of: 'unknown' };
-    q.where((row) => {
-      const v = read(row);
-      return filters.every((f) => matchesOperator(v, f, spec));
-    });
+    const matches = allOf(
+      valueToColumnFilters('computed', value).map((f) =>
+        operatorTest(f, { type: 'unknown', of: 'unknown' }),
+      ),
+    );
+    q.where((row) => matches(read(row)));
   }
 
   applyComputedSort(qb: unknown, source: ComputedSource, direction: 'asc' | 'desc'): void {
@@ -548,8 +550,8 @@ export class MemoryAdapter implements FilterAdapter {
   applyAggregateField(qb: unknown, aggregate: AggregatePath, filter: ColumnFilter): void {
     const q = asQuery(qb);
     const read = this.aggregateAccessor(q, aggregate);
-    const spec: OperandSpec = { type: 'unknown', of: 'unknown' };
-    q.where((row) => matchesOperator(read(row), filter, spec));
+    const test = operatorTest(filter, { type: 'unknown', of: 'unknown' });
+    q.where((row) => test(read(row)));
   }
 
   applyAggregateDistinct(qb: unknown, aggregate: AggregatePath): void {
@@ -582,16 +584,15 @@ export class MemoryAdapter implements FilterAdapter {
     }
     const bucket = opts?.bucket;
     const bucketed = bucket !== undefined && bucket > 0;
+    const search = opts?.search ? opts.search.toLowerCase() : undefined;
     const groups = new Map<string, { value: unknown; count: number }>();
     for (const row of await q.filtered()) {
       let value = read(row);
       if (bucketed) value = isNullish(value) ? null : Math.floor(Number(value) / bucket) * bucket;
-      if (opts?.search) {
-        if (isNullish(value) || !textOf(value).toLowerCase().includes(opts.search.toLowerCase())) {
-          continue;
-        }
+      if (search !== undefined) {
+        if (isNullish(value) || !textOf(value).toLowerCase().includes(search)) continue;
       }
-      const key = tupleKey([value]);
+      const key = typeof value === 'string' ? `s${value}` : tupleKey([value]);
       const group = groups.get(key);
       if (group) group.count++;
       else groups.set(key, { value: isNullish(value) ? null : value, count: 1 });

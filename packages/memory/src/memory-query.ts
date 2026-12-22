@@ -1,6 +1,7 @@
 import type { ColumnFilter } from '@dudousxd/nestjs-filter';
 import type { MemoryCollection } from './collection.js';
-import { sortCompare } from './evaluate.js';
+import { allOf } from './evaluate.js';
+import { orderRows } from './order.js';
 
 /** A row predicate. */
 export type RowPredicate<T> = (row: T) => boolean;
@@ -169,7 +170,7 @@ export class MemoryQuery<T = Record<string, unknown>> {
   async filtered(rows?: readonly T[]): Promise<T[]> {
     const source = await this.source(rows);
     if (this.predicates.length === 0) return [...source];
-    return source.filter((row) => this.predicates.every((p) => p(row)));
+    return source.filter(allOf(this.predicates));
   }
 
   /** Whether one row satisfies every predicate (used for relation constraints). */
@@ -177,16 +178,16 @@ export class MemoryQuery<T = Record<string, unknown>> {
     return this.predicates.every((p) => p(row));
   }
 
-  private sorted(rows: T[]): T[] {
-    if (this.order.length === 0) return rows;
-    // Array#sort is stable: rows tied on every term keep their source order.
-    return rows.sort((a, b) => {
-      for (const term of this.order) {
-        const c = sortCompare(term.value(a), term.value(b));
-        if (c !== 0) return term.direction === 'desc' ? -c : c;
-      }
-      return 0;
-    });
+  /** The page (or the distinct tuples' page) cut from the rows the predicates kept. */
+  private page(filtered: T[]): { rows: T[]; total: number } {
+    if (this.distinctProjection) {
+      const tuples = this.distinctTuples(orderRows(filtered, this.order));
+      return { rows: this.windowed(tuples) as unknown as T[], total: tuples.length };
+    }
+    const { limit, offset } = this.window;
+    const end = limit === undefined ? undefined : Math.max(0, offset ?? 0) + Math.max(0, limit);
+    const ordered = orderRows(filtered, this.order, end);
+    return { rows: this.shape(this.windowed(ordered)), total: filtered.length };
   }
 
   private windowed<R>(rows: R[]): R[] {
@@ -247,11 +248,7 @@ export class MemoryQuery<T = Record<string, unknown>> {
    * @param rows - The rows to run over; defaults to the rows given to the query / collection.
    */
   async execute(rows?: readonly T[]): Promise<T[]> {
-    const ordered = this.sorted(await this.filtered(rows));
-    if (this.distinctProjection) {
-      return this.windowed(this.distinctTuples(ordered)) as unknown as T[];
-    }
-    return this.shape(this.windowed(ordered));
+    return this.page(await this.filtered(rows)).rows;
   }
 
   /** The total the page is a window of: matching rows, or distinct tuples for a DISTINCT query. */
@@ -262,8 +259,7 @@ export class MemoryQuery<T = Record<string, unknown>> {
 
   /** {@link execute} plus {@link count}, over one read of the rows. */
   async executeAndCount(rows?: readonly T[]): Promise<{ rows: T[]; total: number }> {
-    const source = await this.source(rows);
-    return { rows: await this.execute(source), total: await this.count(source) };
+    return this.page(await this.filtered(rows));
   }
 
   /**
