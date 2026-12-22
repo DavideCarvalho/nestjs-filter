@@ -382,6 +382,11 @@ export class DrizzleQuery<TTable extends Table = Table> {
 
   /** {@link execute} + {@link count} — the page and the total it was cut from. */
   async executeAndCount(): Promise<{ rows: DrizzleRow<TTable>[]; total: number }> {
+    // Without a page window the rows are everything there is to count.
+    if (this.limitValue === undefined && !this.offsetValue) {
+      const rows = await this.execute();
+      return { rows, total: rows.length };
+    }
     const [rows, total] = await Promise.all([this.execute(), this.count()]);
     return { rows, total };
   }

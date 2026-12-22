@@ -20,10 +20,21 @@ import type { MemoryFieldType, MemoryScalarType } from './collection.js';
  */
 
 /** A value the evaluator can compare: after coercion, one of these (or null). */
-type Comparable = string | number | boolean | Date | null;
+export type Comparable = string | number | boolean | Date | null;
 
 /** Leaf-level answer. `null` is SQL UNKNOWN: it filters a row out like `false`. */
-type Truth = boolean | null;
+export type Truth = boolean | null;
+
+/** `predicates` ANDed. */
+export function allOf<T>(predicates: ReadonlyArray<(row: T) => boolean>): (row: T) => boolean {
+  const [only] = predicates;
+  // Wrapped, so `Array#filter` never hands its index to a caller's predicate.
+  if (only && predicates.length === 1) return (row) => only(row);
+  return (row) => {
+    for (const predicate of predicates) if (!predicate(row)) return false;
+    return true;
+  };
+}
 
 export function isNullish(value: unknown): value is null | undefined {
   return value === null || value === undefined;
@@ -66,7 +77,7 @@ export function coerce(value: unknown, type: MemoryScalarType | MemoryFieldType)
 }
 
 /** The runtime type of a row value, for coercing client values toward an undeclared field. */
-function runtimeType(value: unknown): MemoryScalarType {
+export function runtimeType(value: unknown): MemoryScalarType {
   if (typeof value === 'number' || typeof value === 'bigint') return 'number';
   if (typeof value === 'boolean') return 'boolean';
   if (value instanceof Date) return 'date';
@@ -75,7 +86,7 @@ function runtimeType(value: unknown): MemoryScalarType {
 }
 
 /** Normalizes a row value of a declared type (a `date` field may hold ISO strings or epoch ms). */
-function rowValue(value: unknown, type: MemoryScalarType): unknown {
+export function rowValue(value: unknown, type: MemoryScalarType): unknown {
   if (isNullish(value)) return null;
   if (type === 'date') return toDate(value) ?? value;
   if (typeof value === 'bigint') return Number(value);
@@ -87,14 +98,13 @@ function rowValue(value: unknown, type: MemoryScalarType): unknown {
  * compared (a NULL on either side — SQL UNKNOWN).
  */
 export function compareValues(a: unknown, b: unknown): number | null {
+  if (typeof a === 'string' && typeof b === 'string') return a === b ? 0 : a < b ? -1 : 1;
+  if (typeof a === 'number' && typeof b === 'number') return a === b ? 0 : a < b ? -1 : 1;
   if (isNullish(a) || isNullish(b)) return null;
   if (a instanceof Date || b instanceof Date) {
     const da = toDate(a);
     const db = toDate(b);
     if (da && db) return da.getTime() - db.getTime();
-  }
-  if (typeof a === 'number' && typeof b === 'number') {
-    return a === b ? 0 : a < b ? -1 : 1;
   }
   if (typeof a === 'boolean' && typeof b === 'boolean') return Number(a) - Number(b);
   const sa = textOf(a);
@@ -236,7 +246,7 @@ function evaluateScalar(
  * Operators whose truth over an array field is "no element matches the positive form" rather than
  * "some element matches", mapped to that positive form.
  */
-const NEGATED: Readonly<Record<string, string>> = {
+export const NEGATED: Readonly<Record<string, string>> = {
   notEquals: 'equals',
   notContains: 'contains',
   notIn: 'in',
@@ -307,7 +317,7 @@ export function columnFiltersPredicate<T>(
     .map((f) => nodePredicate(f, leaf, 0))
     .filter((p): p is (row: T) => boolean => p !== undefined);
   if (parts.length === 0) return undefined;
-  return (row) => parts.every((p) => p(row));
+  return allOf(parts);
 }
 
 function nodePredicate<T>(
@@ -335,5 +345,5 @@ function nodePredicate<T>(
     if (branches.length > 0) parts.push((row) => branches.some((b) => b(row)));
   }
   if (parts.length === 0) return undefined;
-  return (row) => parts.every((p) => p(row));
+  return allOf(parts);
 }
