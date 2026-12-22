@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-filter
 
+## 2.2.2
+
+### Patch Changes
+
+- [#294](https://github.com/DavideCarvalho/nestjs-filter/pull/294) [`4671db5`](https://github.com/DavideCarvalho/nestjs-filter/commit/4671db55c49303a668ce05f4eb913c1472d21b59) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Requests in an app without `@dudousxd/nestjs-context` no longer pay for an exception stack trace while the runner looks for it.
+
 ## 2.2.1
 
 ### Patch Changes

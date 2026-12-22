@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-filter-drizzle
 
+## 1.0.2
+
+### Patch Changes
+
+- [#294](https://github.com/DavideCarvalho/nestjs-filter/pull/294) [`4671db5`](https://github.com/DavideCarvalho/nestjs-filter/commit/4671db55c49303a668ce05f4eb913c1472d21b59) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - `DrizzleQuery.executeAndCount()` runs one statement instead of two when the query has no `limit` or `offset`: the rows are the total.
+
 ## 1.0.0
 
 ### Major Changes

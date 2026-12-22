@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-filter-memory
 
+## 1.0.2
+
+### Patch Changes
+
+- [#294](https://github.com/DavideCarvalho/nestjs-filter/pull/294) [`4671db5`](https://github.com/DavideCarvalho/nestjs-filter/commit/4671db55c49303a668ce05f4eb913c1472d21b59) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Faster queries over arrays. A page and its total come from one pass over the rows, client values are coerced once per query instead of per row, sort keys are read once per row, and a short page is selected without sorting everything. Results are unchanged.
+
 ## 1.0.0
 
 ### Major Changes
