@@ -21,15 +21,19 @@ function kindOf(value: unknown): KeyKind {
   }
 }
 
+type Key = string | number | boolean | null;
+
 /** A row with the sort keys read so far. */
 interface Entry<T> {
   row: T;
   /** Position in the source: rows tied on every term keep their order. */
   index: number;
+  /** `keys[0]`, on its own because most comparisons end there. */
+  first: Key;
   /** As read, for {@link sortCompare}. */
   raw: unknown[];
   /** `null`, or a primitive ordered by `<`. */
-  keys: Array<string | number | boolean | null>;
+  keys: Key[];
 }
 
 /**
@@ -48,8 +52,8 @@ export function orderRows<T>(rows: T[], terms: readonly MemoryOrderTerm<T>[], en
   const kinds: Array<KeyKind | undefined> = [];
   let mixed = false;
 
-  const read = (entry: Entry<T>, t: number): string | number | boolean | null => {
-    if (t < entry.keys.length) return entry.keys[t] as string | number | boolean | null;
+  const read = (entry: Entry<T>, t: number): Key => {
+    if (t < entry.keys.length) return entry.keys[t] as Key;
     const value = (terms[t] as MemoryOrderTerm<T>).value(entry.row);
     const kind = kindOf(value);
     if (kind !== 'null') {
@@ -68,14 +72,17 @@ export function orderRows<T>(rows: T[], terms: readonly MemoryOrderTerm<T>[], en
     entry.keys.push(key);
     return key;
   };
+  /** `x` against `y`, which differ. Nulls are larger than everything (Postgres). */
+  const directed = (x: Key, y: Key, t: number): number => {
+    const order = x === null ? 1 : y === null ? -1 : x < y ? -1 : 1;
+    return (terms[t] as MemoryOrderTerm<T>).direction === 'desc' ? -order : order;
+  };
   const byKeys = (a: Entry<T>, b: Entry<T>): number => {
-    for (let t = 0; t < terms.length; t++) {
+    if (a.first !== b.first) return directed(a.first, b.first, 0);
+    for (let t = 1; t < terms.length; t++) {
       const x = read(a, t);
       const y = read(b, t);
-      if (x === y) continue;
-      // Nulls are larger than everything (Postgres).
-      const order = x === null ? 1 : y === null ? -1 : x < y ? -1 : 1;
-      return (terms[t] as MemoryOrderTerm<T>).direction === 'desc' ? -order : order;
+      if (x !== y) return directed(x, y, t);
     }
     return a.index - b.index;
   };
@@ -91,7 +98,11 @@ export function orderRows<T>(rows: T[], terms: readonly MemoryOrderTerm<T>[], en
     return 0;
   };
 
-  const entries = rows.map((row, index): Entry<T> => ({ row, index, raw: [], keys: [] }));
+  const entries = rows.map((row, index) => {
+    const entry: Entry<T> = { row, index, first: null, raw: [], keys: [] };
+    entry.first = read(entry, 0);
+    return entry;
+  });
   const selecting = end !== undefined && end > 0 && end <= MAX_TOP && end < rows.length / 4;
   const ordered = selecting ? firstOf(entries, end, byKeys) : [...entries].sort(byKeys);
   return (mixed ? entries.sort(byValues) : ordered).map((entry) => entry.row);
