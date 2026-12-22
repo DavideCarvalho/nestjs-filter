@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { gte } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DrizzleAdapter } from '../src/drizzle.adapter.js';
 import { DrizzleQuery } from '../src/drizzle-query.js';
@@ -33,6 +34,27 @@ describe('DrizzleAdapter request-path queries', () => {
     expect(rows).toHaveLength(1);
     expect(total).toBe(4);
     expect(count).not.toHaveBeenCalled();
+  });
+
+  it('executeAndCount without a page window runs one statement', async () => {
+    const count = countSpy();
+    const all = q().where(gte(users.age, 25));
+    const { rows, total } = await all.executeAndCount();
+    expect(total).toBe(rows.length);
+    expect(count).not.toHaveBeenCalled();
+    expect(await all.count()).toBe(total);
+
+    const distinct = q();
+    adapter.applyDistinct(distinct, ['role']);
+    count.mockClear();
+    expect((await distinct.executeAndCount()).total).toBe(3);
+    expect(count).not.toHaveBeenCalled();
+    expect(await distinct.count()).toBe(3);
+
+    // A window, or an offset alone, hides rows: the count still runs.
+    count.mockClear();
+    expect((await q().limit(2).executeAndCount()).total).toBe(4);
+    expect(count).toHaveBeenCalledTimes(1);
   });
 
   it('a full page, or an empty one past an offset, still counts', async () => {
