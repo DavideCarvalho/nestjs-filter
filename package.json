@@ -33,7 +33,7 @@
     "@biomejs/biome": "2.6.11",
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
-    "@swc/core": "1.16.31",
+    "@swc/core": "1.16.32",
     "publint": "0.3.25",
     "turbo": "2.11.17",
     "typescript": "7.0.2",
