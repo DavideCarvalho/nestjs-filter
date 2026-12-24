@@ -708,8 +708,8 @@ importers:
   packages/client:
     devDependencies:
       '@tanstack/table-core':
-        specifier: 9.3.1
-        version: 9.3.1
+        specifier: 9.3.3
+        version: 9.3.3
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -721,7 +721,7 @@ importers:
     dependencies:
       '@dudousxd/nestjs-filter-client':
         specifier: '>=1.25.0'
-        version: 1.25.0(@tanstack/table-core@9.3.1)
+        version: 1.25.0(@tanstack/table-core@9.3.3)
       ts-morph:
         specifier: 28.0.0
         version: 28.0.0
@@ -2527,8 +2527,8 @@ packages:
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
-  '@tanstack/table-core@9.3.1':
-    resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
+  '@tanstack/table-core@9.3.3':
+    resolution: {integrity: sha512-8otYA5iJCimwFp6b/gnZDPCgK8JMAfU6NM3tlAx4Oj25DX6tDQPICdXppD3OHS0Rjj+ILxpO3FFzkb6rDBsi1Q==}
     engines: {node: '>=20'}
 
   '@testcontainers/mysql@12.2.3':
@@ -5886,9 +5886,9 @@ snapshots:
       '@nestjs/core': 12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       reflect-metadata: 0.2.2
 
-  '@dudousxd/nestjs-filter-client@1.25.0(@tanstack/table-core@9.3.1)':
+  '@dudousxd/nestjs-filter-client@1.25.0(@tanstack/table-core@9.3.3)':
     optionalDependencies:
-      '@tanstack/table-core': 9.3.1
+      '@tanstack/table-core': 9.3.3
 
   '@emnapi/runtime@1.11.3':
     dependencies:
@@ -6799,7 +6799,7 @@ snapshots:
 
   '@tanstack/store@0.11.3': {}
 
-  '@tanstack/table-core@9.3.1':
+  '@tanstack/table-core@9.3.3':
     dependencies:
       '@tanstack/store': 0.11.3
 
