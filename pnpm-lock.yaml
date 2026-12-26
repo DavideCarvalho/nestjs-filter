@@ -191,8 +191,8 @@ importers:
         specifier: 12.7.1
         version: 12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(rxjs@7.8.2)
       '@nestjs/typeorm':
-        specifier: 12.0.3
-        version: 12.0.3(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
+        specifier: 12.0.4
+        version: 12.0.4(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
       better-sqlite3:
         specifier: 13.2.0
         version: 13.2.0
@@ -282,8 +282,8 @@ importers:
         specifier: 12.7.1
         version: 12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/typeorm':
-        specifier: 12.0.3
-        version: 12.0.3(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
+        specifier: 12.0.4
+        version: 12.0.4(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
       better-sqlite3:
         specifier: 13.2.0
         version: 13.2.0
@@ -562,8 +562,8 @@ importers:
         specifier: 12.7.1
         version: 12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(rxjs@7.8.2)
       '@nestjs/typeorm':
-        specifier: 12.0.3
-        version: 12.0.3(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
+        specifier: 12.0.4
+        version: 12.0.4(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
       class-transformer:
         specifier: 0.5.1
         version: 0.5.1
@@ -626,8 +626,8 @@ importers:
         specifier: 12.7.1
         version: 12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(rxjs@7.8.2)
       '@nestjs/typeorm':
-        specifier: 12.0.3
-        version: 12.0.3(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
+        specifier: 12.0.4
+        version: 12.0.4(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
       class-transformer:
         specifier: 0.5.1
         version: 0.5.1
@@ -977,8 +977,8 @@ importers:
         specifier: 12.7.1
         version: 12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(rxjs@7.8.2))
       '@nestjs/typeorm':
-        specifier: 12.0.3
-        version: 12.0.3(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
+        specifier: 12.0.4
+        version: 12.0.4(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -1878,8 +1878,8 @@ packages:
       '@nestjs/platform-express':
         optional: true
 
-  '@nestjs/typeorm@12.0.3':
-    resolution: {integrity: sha512-Kt4g0LqPVluifrXvT/WPec1kcW5jHJk7y9WyfyBelM2jh+2Eov0adssp6iWiJ0tgLVKuOy/ay7co6KPsA2L2ZA==}
+  '@nestjs/typeorm@12.0.4':
+    resolution: {integrity: sha512-HAbHhxMxSdz6ihhKbVraDsAeNoN6P+kx5H2apmJ4CBEMSh8BY3un41JDEMs0fK+c9A4crtMD0Zv7zBMawbW5vQ==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       '@nestjs/common': ^10.0.0 || ^11.0.0 || ^12.0.0
@@ -6341,7 +6341,7 @@ snapshots:
     optionalDependencies:
       '@nestjs/platform-express': 12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1)(rxjs@7.8.2)
 
-  '@nestjs/typeorm@12.0.3(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))':
+  '@nestjs/typeorm@12.0.4(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(better-sqlite3@13.2.0)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))':
     dependencies:
       '@nestjs/common': 12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core': 12.7.1(@nestjs/common@12.7.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
