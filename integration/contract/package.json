@@ -25,8 +25,8 @@
     "@mikro-orm/postgresql": "7.2.14",
     "@mikro-orm/sql": "7.2.14",
     "@mikro-orm/sqlite": "7.2.14",
-    "@nestjs/common": "12.7.1",
-    "@nestjs/core": "12.7.1",
+    "@nestjs/common": "12.7.6",
+    "@nestjs/core": "12.7.6",
     "@nestjs/typeorm": "12.0.3",
     "better-sqlite3": "13.2.0",
     "drizzle-orm": "0.45.4",
@@ -37,7 +37,7 @@
     "typeorm": "1.1.4"
   },
   "devDependencies": {
-    "@nestjs/testing": "12.7.1",
+    "@nestjs/testing": "12.7.6",
     "@testcontainers/mysql": "12.2.3",
     "@testcontainers/postgresql": "12.2.3",
     "@types/better-sqlite3": "9.6.0",
