@@ -54,10 +54,10 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-filter": "workspace:*",
-    "@nestjs/common": "12.7.1",
-    "@nestjs/core": "12.7.1",
+    "@nestjs/common": "12.7.6",
+    "@nestjs/core": "12.7.6",
     "@nestjs/drizzle": "0.0.2",
-    "@nestjs/testing": "12.7.1",
+    "@nestjs/testing": "12.7.6",
     "@types/better-sqlite3": "9.6.0",
     "@types/node": "26.6.12",
     "@types/pg": "8.23.1",
