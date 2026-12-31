@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-filter-codegen
 
+## 1.0.1
+
+### Patch Changes
+
+- [#328](https://github.com/DavideCarvalho/nestjs-filter/pull/328) [`fb7547f`](https://github.com/DavideCarvalho/nestjs-filter/commit/fb7547f74ac191961fd12ae6ba51c57cfd5cb855) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Update `ts-morph` to 29, matching `@dudousxd/nestjs-codegen` 1.0.2.
+
 ## 1.0.0
 
 ### Major Changes
